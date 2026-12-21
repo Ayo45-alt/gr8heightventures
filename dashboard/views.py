@@ -102,7 +102,7 @@ def owner_dashboard(request):
             and settings.DATABASES['default']['ENGINE'] == 'django.db.backends.sqlite3'
         ),
         'chart_days': chart_days,
-        'daily_views': daily_views,
+        'daily_views': daily_views[:7],
         'products': product_page,
         'orders': order_page,
         'order_status_choices': Order.STATUS,
@@ -116,6 +116,23 @@ def owner_dashboard(request):
         ),
         'product_count': Product.objects.count(),
         'order_count': Order.objects.filter(is_ordered=True).count(),
+    })
+
+
+@staff_required
+def daily_history(request):
+    today = timezone.localdate()
+    daily_views = DailyPageView.objects.all()
+    page_view_total = daily_views.aggregate(total=Sum('views'))['total'] or 0
+    today_views = daily_views.filter(day=today).values_list('views', flat=True).first() or 0
+    history_page = Paginator(daily_views, 30).get_page(request.GET.get('page'))
+
+    return render(request, 'dashboard/daily_history.html', {
+        'today': today,
+        'today_views': today_views,
+        'page_view_total': page_view_total,
+        'tracked_days': daily_views.count(),
+        'history_page': history_page,
     })
 
 

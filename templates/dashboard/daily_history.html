@@ -1,0 +1,87 @@
+{% load humanize %}
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily Traffic History | Kemi's Shop</title>
+    <link rel="stylesheet" href="{% static 'css/owner-dashboard.css' %}?v=2">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <header class="topbar">
+            <a class="brand" href="{% url 'owner-dashboard' %}">
+                <span class="brand-mark">K</span>
+                <span>Kemi's Shop <small>OWNER DASHBOARD</small></span>
+            </a>
+            <div class="topbar-actions">
+                <a class="store-link" href="{% url 'owner-dashboard' %}">&larr; Back to dashboard</a>
+                <a class="store-link" href="{% url 'home' %}">View website <span aria-hidden="true">↗</span></a>
+                <form method="post" action="{% url 'owner-logout' %}">
+                    {% csrf_token %}
+                    <button class="button button-quiet" type="submit">Sign out</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">TRAFFIC LOG</p>
+                    <h1>Daily Page-View History</h1>
+                    <p class="muted">Complete day-by-day record of visits to your website.</p>
+                </div>
+                <p class="today-date">{{ today|date:"l, F j, Y" }}</p>
+            </section>
+
+            <section class="stats-grid" aria-label="Traffic summary">
+                <article class="stat-card stat-highlight">
+                    <p>Page views today</p>
+                    <strong>{{ today_views|intcomma }}</strong>
+                    <span>Page loads today</span>
+                </article>
+                <article class="stat-card">
+                    <p>Total page views</p>
+                    <strong>{{ page_view_total|intcomma }}</strong>
+                    <span>Across {{ tracked_days }} tracked day{% if tracked_days != 1 %}s{% endif %}</span>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Every Day</h2>
+                        <p class="muted">Showing {{ history_page.start_index }}–{{ history_page.end_index }} of {{ tracked_days }} days.</p>
+                    </div>
+                    <a class="button button-small" href="{% url 'owner-dashboard' %}">&larr; Back to overview</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date</th><th>Day</th><th class="number-cell">Page views</th></tr></thead>
+                        <tbody>
+                            {% for item in history_page %}
+                                <tr>
+                                    <td>{{ item.day|date:"F j, Y" }}</td>
+                                    <td class="muted">{{ item.day|date:"l" }}</td>
+                                    <td class="number-cell"><strong>{{ item.views|intcomma }}</strong></td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="3" class="empty-state">Your daily counts will show here after people visit the website.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if history_page.has_other_pages %}
+                    <nav class="pagination" aria-label="Daily history pages">
+                        {% if history_page.has_previous %}<a href="?page={{ history_page.previous_page_number }}">Previous</a>{% endif %}
+                        <span>Page {{ history_page.number }} of {{ history_page.paginator.num_pages }}</span>
+                        {% if history_page.has_next %}<a href="?page={{ history_page.next_page_number }}">Next</a>{% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+            <footer class="dashboard-footer">Kemi's Shop · Private owner dashboard</footer>
+        </main>
+    </div>
+</body>
+</html>

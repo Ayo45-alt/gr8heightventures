@@ -97,7 +97,10 @@
                 <div class="panel-heading">
                     <div>
                         <h2>Daily history</h2>
-                        <p class="muted">Your complete page-view history, one total per day.</p>
+                        <p class="muted">Most recent 7 days. Open the full history page to check every day.</p>
+                    </div>
+                    <div class="panel-heading-actions">
+                        <a class="button button-small" href="{% url 'owner-daily-history' %}">View all ({{ tracked_days }} days) &rarr;</a>
                     </div>
                 </div>
                 <div class="table-wrap">
