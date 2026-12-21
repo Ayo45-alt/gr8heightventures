@@ -3034,6 +3034,23 @@ a:hover {
 }
 
 /* Festive Holiday Sale Hero Accents */
+.holiday-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: holidayMarquee 24s linear infinite;
+}
+.holiday-announcement-bar:hover .holiday-marquee-track {
+  animation-play-state: paused;
+}
+.holiday-marquee-item {
+  display: inline-block;
+  padding: 0 36px;
+}
+@keyframes holidayMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 .hero-festive {
   position: relative;
   overflow: hidden;
