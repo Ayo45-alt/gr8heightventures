@@ -147,8 +147,29 @@
                                     <td>{{ product.category.category_name }}</td>
                                     <td class="number-cell">₦{{ product.price|intcomma }}</td>
                                     <td class="number-cell">{{ product.stock }}</td>
-                                    <td><span class="status {% if product.is_available %}status-live{% else %}status-muted{% endif %}">{% if product.is_available %}Available{% else %}Hidden{% endif %}</span></td>
-                                    <td><a class="button button-small" href="{% url 'owner-product-edit' product.pk %}">Edit</a></td>
+                                    <td>
+                                        {% if not product.is_available %}
+                                            <span class="status status-muted">Hidden</span>
+                                        {% elif product.stock <= 0 %}
+                                            <span class="status" style="background: #fde8e8; color: #9b1c1c;">Sold Out</span>
+                                        {% else %}
+                                            <span class="status status-live">Available</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                            <a class="button button-small" href="{% url 'owner-product-edit' product.pk %}">Edit</a>
+                                            <form method="post" action="{% url 'owner-product-toggle-sold-out' product.pk %}" style="margin: 0;">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="products_page" value="{{ products.number }}">
+                                                {% if product.stock > 0 %}
+                                                    <button class="button button-small" type="submit" style="background: #9b1c1c; border-color: #9b1c1c; color: #fff;">Mark Sold Out</button>
+                                                {% else %}
+                                                    <button class="button button-small" type="submit" style="background: #13382C; border-color: #13382C; color: #fff;">Restock</button>
+                                                {% endif %}
+                                            </form>
+                                        </div>
+                                    </td>
                                 </tr>
                             {% empty %}
                                 <tr><td colspan="6" class="empty-state">No products in your catalog yet.</td></tr>

@@ -182,6 +182,25 @@ def edit_product(request, product_id):
 
 @staff_required
 @require_POST
+def toggle_sold_out(request, product_id):
+    product = get_object_or_404(Product, pk=product_id)
+    if product.stock > 0:
+        product.stock = 0
+        product.save(update_fields=['stock', 'modified_date'])
+        messages.success(request, f'{product.product_name} marked as Sold Out.')
+    else:
+        product.stock = 1
+        product.save(update_fields=['stock', 'modified_date'])
+        messages.success(request, f'{product.product_name} restocked (stock set to 1).')
+
+    products_page = request.POST.get('products_page')
+    if products_page and products_page.isdigit():
+        return redirect(f"{redirect('owner-dashboard').url}?products={products_page}")
+    return redirect('owner-dashboard')
+
+
+@staff_required
+@require_POST
 def update_order_status(request, order_id):
     order = get_object_or_404(Order, pk=order_id, is_ordered=True)
     new_status = request.POST.get('status')
