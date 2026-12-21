@@ -480,7 +480,30 @@ def product_detail(request, category_slug, product_slug):
     product_gallery = ProductGallery.objects.filter(product_id=single_product.id)
 
     # Colorways options (for multi-color pieces)
-    color_options = COLORWAYS_CONFIG.get(single_product.id, [])
+    raw_color_options = COLORWAYS_CONFIG.get(single_product.id, [])
+    color_options = []
+    if raw_color_options:
+        import copy
+        color_options = copy.deepcopy(raw_color_options)
+        if single_product.is_on_sale:
+            factor = (100 - single_product.discount_percent) / 100.0
+            for opt in color_options:
+                if 'price' in opt:
+                    orig_p = opt['price']
+                    sale_p = int(round(orig_p * factor))
+                    opt['original_formatted_price'] = f"₦{orig_p:,}"
+                    opt['price'] = sale_p
+                    opt['formatted_price'] = f"₦{sale_p:,}"
+                if 'size_prices' in opt:
+                    new_sp = {}
+                    for sz_k, sz_v in opt['size_prices'].items():
+                        digits = ''.join(ch for ch in str(sz_v) if ch.isdigit())
+                        if digits:
+                            sale_sz_p = int(round(int(digits) * factor))
+                            new_sp[sz_k] = f"₦{sale_sz_p:,}"
+                        else:
+                            new_sp[sz_k] = sz_v
+                    opt['size_prices'] = new_sp
     color_options_json = json.dumps(color_options) if color_options else '[]'
 
     # 1-Click WhatsApp Direct Order URL

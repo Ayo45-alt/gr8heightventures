@@ -16,6 +16,10 @@
         <span class="badge badge-dark position-absolute" style="top: 10px; left: 10px; font-size: 0.72rem; font-weight: 600; background-color: rgba(0,0,0,0.75); z-index: 4;">
           Sold Out
         </span>
+      {% elif product.is_on_sale %}
+        <span class="badge position-absolute" style="top: 10px; left: 10px; font-size: 0.74rem; font-weight: 700; background-color: #9B1C1C; color: #FFFFFF; padding: 5px 9px; border-radius: 6px; letter-spacing: 0.4px; z-index: 4; box-shadow: 0 2px 6px rgba(0,0,0,0.18);">
+          -{{ product.discount_percent }}% SALE
+        </span>
       {% endif %}
     </div>
 
@@ -23,7 +27,12 @@
     <div class="product-details mt-2">
       <a href="{{ product.get_url }}" class="product-name-link" title="{{ product.product_name }}">{{ product.product_name }}</a>
       <div class="product-price-row d-flex justify-content-between align-items-center mt-1">
-        <span class="product-price">₦{{ product.price|floatformat:0|intcomma }}</span>
+        <div class="d-flex align-items-baseline flex-wrap" style="gap: 6px;">
+          <span class="product-price" {% if product.is_on_sale %}style="color: #9B1C1C;"{% endif %}>₦{{ product.price|floatformat:0|intcomma }}</span>
+          {% if product.is_on_sale %}
+            <span class="text-muted" style="font-size: 0.82rem; text-decoration: line-through;">₦{{ product.original_price|floatformat:0|intcomma }}</span>
+          {% endif %}
+        </div>
         <button class="card-wishlist-btn wishlist-toggle-btn {% if product.id in wishlist_product_ids %}in-wishlist active{% endif %}" data-product-id="{{ product.id }}" title="Save to Wishlist">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="{% if product.id in wishlist_product_ids %}#e74c3c{% else %}none{% endif %}" stroke="{% if product.id in wishlist_product_ids %}#e74c3c{% else %}#8F95A3{% endif %}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>

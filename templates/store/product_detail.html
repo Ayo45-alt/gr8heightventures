@@ -74,8 +74,8 @@
                             </h1>
 
                             <!-- Price Display -->
-                            <div class="price-header d-flex align-items-baseline mb-3 pb-3 border-bottom">
-                                <span class="product-detail-price font-weight-bold mb-0" id="product-price" style="font-family: 'Outfit', sans-serif !important; font-size: 1.65rem; color: #1a3c34; letter-spacing: -0.3px;">
+                            <div class="price-header d-flex align-items-baseline flex-wrap mb-3 pb-3 border-bottom" style="gap: 10px;">
+                                <span class="product-detail-price font-weight-bold mb-0" id="product-price" style="font-family: 'Outfit', sans-serif !important; font-size: 1.65rem; color: {% if single_product.is_on_sale %}#9B1C1C{% else %}#1a3c34{% endif %}; letter-spacing: -0.3px;">
                                     {% if color_options.0.size_prices %}
                                         {% for sk, sp in color_options.0.size_prices.items %}
                                             {% if forloop.first %}{{ sp }}{% endif %}
@@ -84,7 +84,15 @@
                                         ₦{{ single_product.price|intcomma }}
                                     {% endif %}
                                 </span>
-                                <span class="badge badge-success ml-3 px-2 py-1 font-weight-normal" style="background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; font-size: 0.78rem;">
+                                {% if single_product.is_on_sale %}
+                                    <span class="text-muted mb-0" style="font-size: 1.05rem; text-decoration: line-through;">
+                                        ₦{{ single_product.original_price|intcomma }}
+                                    </span>
+                                    <span class="badge px-2 py-1 font-weight-bold" style="background-color: #9B1C1C; color: #FFFFFF; font-size: 0.78rem; border-radius: 6px;">
+                                        -{{ single_product.discount_percent }}% HOLIDAY SALE
+                                    </span>
+                                {% endif %}
+                                <span class="badge badge-success px-2 py-1 font-weight-normal" style="background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; font-size: 0.78rem;">
                                     ✓ Available
                                 </span>
                             </div>

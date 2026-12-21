@@ -14,12 +14,23 @@ class Product(models.Model):
     slug = models.SlugField(max_length=200, unique=True)
     description = models.TextField(max_length=500, blank=True)
     price = models.IntegerField()
+    original_price = models.IntegerField(null=True, blank=True)
     images = models.ImageField(upload_to='photos/products')
     stock = models.IntegerField()
     is_available = models.BooleanField(default=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     created_date = models.DateTimeField(auto_now_add=True)
     modified_date = models.DateTimeField(auto_now=True)
+
+    @property
+    def is_on_sale(self):
+        return bool(self.original_price and self.original_price > self.price)
+
+    @property
+    def discount_percent(self):
+        if not self.is_on_sale:
+            return 0
+        return round((self.original_price - self.price) * 100 / self.original_price)
 
 
     def get_url(self):
