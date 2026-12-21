@@ -143,6 +143,9 @@
                                     <span class="text-uppercase text-muted font-weight-bold small" style="letter-spacing: 0.5px;">
                                         {% if single_product.category.slug == 'shoes' %}Shoe Size{% else %}Size{% endif %}
                                     </span>
+                                    <button type="button" class="btn btn-link btn-sm p-0 font-weight-bold" data-toggle="modal" data-target="#sizeGuideModal" style="color: #13382C; text-decoration: underline; font-size: 0.82rem;">
+                                        <i class="fas fa-ruler-horizontal mr-1"></i> Size Guide
+                                    </button>
                                 </div>
 
                                 <div id="dynamic-sizes-wrapper">
@@ -212,6 +215,87 @@
 
     </div>
 </section>
+
+<!-- SIZE GUIDE MODAL -->
+<div class="modal fade" id="sizeGuideModal" tabindex="-1" role="dialog" aria-labelledby="sizeGuideModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 14px; overflow: hidden;">
+            <div class="modal-header text-white" style="background-color: #13382C; border-bottom: none;">
+                <h5 class="modal-title font-weight-bold mb-0" id="sizeGuideModalLabel" style="font-family: 'Playfair Display', serif !important;">
+                    <i class="fas fa-ruler-horizontal mr-2"></i> Kemi's Shop Size Guide
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="opacity: 0.9;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-4" style="background-color: #FAF7F0;">
+                <p class="text-muted small mb-3">
+                    All our pieces are authentic US/UK designer brands. Use the charts below to match your usual <strong>UK</strong> or <strong>EU</strong> size.
+                </p>
+
+                <!-- Clothing Chart -->
+                <h6 class="font-weight-bold text-uppercase mb-2" style="color: #13382C; letter-spacing: 0.5px; font-size: 0.85rem;">
+                    Women's Clothing (Dresses, Tops & Trousers)
+                </h6>
+                <div class="table-responsive mb-4">
+                    <table class="table table-sm table-bordered bg-white text-center mb-0" style="font-size: 0.85rem;">
+                        <thead style="background-color: #13382C; color: #fff;">
+                            <tr>
+                                <th>Label</th>
+                                <th>UK Size</th>
+                                <th>US Size</th>
+                                <th>EU Size</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>XXS</strong></td><td>UK 4–6</td><td>US 0</td><td>EU 32–34</td></tr>
+                            <tr><td><strong>XS</strong></td><td>UK 6–8</td><td>US 2</td><td>EU 34–36</td></tr>
+                            <tr><td><strong>S</strong></td><td>UK 8–10</td><td>US 4–6</td><td>EU 36–38</td></tr>
+                            <tr><td><strong>M</strong></td><td>UK 12–14</td><td>US 8–10</td><td>EU 40–42</td></tr>
+                            <tr><td><strong>L</strong></td><td>UK 16</td><td>US 12</td><td>EU 44</td></tr>
+                            <tr><td><strong>XL</strong></td><td>UK 18–20</td><td>US 14–16</td><td>EU 46–48</td></tr>
+                            <tr><td><strong>XXL / 1X</strong></td><td>UK 20–22</td><td>US 16–18W</td><td>EU 48–50</td></tr>
+                            <tr><td><strong>2X</strong></td><td>UK 24–26</td><td>US 20W–22W</td><td>EU 52–54</td></tr>
+                            <tr><td><strong>3X</strong></td><td>UK 26–28</td><td>US 24W</td><td>EU 56</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Shoes Chart -->
+                <h6 class="font-weight-bold text-uppercase mb-2" style="color: #13382C; letter-spacing: 0.5px; font-size: 0.85rem;">
+                    Women's Shoes
+                </h6>
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm table-bordered bg-white text-center mb-0" style="font-size: 0.85rem;">
+                        <thead style="background-color: #13382C; color: #fff;">
+                            <tr>
+                                <th>EU Size (Nigeria)</th>
+                                <th>UK Size</th>
+                                <th>US Size</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>EU 35</strong></td><td>UK 2.5–3</td><td>US 5</td></tr>
+                            <tr><td><strong>EU 37</strong></td><td>UK 4</td><td>US 6.5</td></tr>
+                            <tr><td><strong>EU 38</strong></td><td>UK 5</td><td>US 7.5</td></tr>
+                            <tr><td><strong>EU 40</strong></td><td>UK 6.5–7</td><td>US 9</td></tr>
+                            <tr><td><strong>EU 40–41</strong></td><td>UK 7–7.5</td><td>US 9.5</td></tr>
+                            <tr><td><strong>EU 41</strong></td><td>UK 7.5–8</td><td>US 10</td></tr>
+                            <tr><td><strong>EU 42–43</strong></td><td>UK 8.5–9</td><td>US 11</td></tr>
+                            <tr><td><strong>EU 43.5</strong></td><td>UK 9.5</td><td>US 10.5 (M) / 12 (W)</td></tr>
+                            <tr><td><strong>EU 44.5</strong></td><td>UK 10</td><td>US 11.5 (M)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert mb-0 small" style="background-color: #EBF0EC; border: 1px solid #C8D6CD; color: #13382C; border-radius: 8px;">
+                    <i class="fab fa-whatsapp mr-1 font-weight-bold"></i>
+                    <strong>Not sure of your fit?</strong> Tap <em>Order on WhatsApp</em> and Kemi will send you exact measurements or a live video of the piece.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <style>
 .main-image-viewport {
